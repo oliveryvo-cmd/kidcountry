@@ -307,7 +307,13 @@ function apply(){
   const c=document.getElementById('i-country').value;
   if(!n||!c){alert('Please enter your name and country!');return;}
   myName=n.toUpperCase().slice(0,14);myCountry=c;
-  myCitNum=Math.floor(Math.random()*50000)+100000;
+  let total=parseInt(localStorage.getItem('krn_total_citizens')||'0');
+  total+=1;
+  localStorage.setItem('krn_total_citizens',total);
+  myCitNum=total;
+  let countries=parseInt(localStorage.getItem('krn_total_countries')||'0');
+  countries+=1;
+  localStorage.setItem('krn_total_countries',countries);
   localStorage.setItem('krn_user',JSON.stringify({name:myName,country:myCountry,citNum:myCitNum,coins:0}));
   document.getElementById('intro').style.display='none';
   document.getElementById('cer-name').textContent=myName;
@@ -327,11 +333,10 @@ function initMain(){
   document.getElementById('pp-date').textContent=new Date().toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric'}).toUpperCase();
   document.getElementById('pp-barcode').textContent='KRN-'+myCitNum+'-'+myName.slice(0,2);
   document.getElementById('coin-bal').textContent=myCoins;
-  const base=Math.floor(Math.random()*50000)+180000;
-  let c=base,co=Math.floor(Math.random()*20)+80;
+  let c=parseInt(localStorage.getItem('krn_total_citizens')||'1');
+  let co=parseInt(localStorage.getItem('krn_total_countries')||'1');
   document.getElementById('st-cit').textContent=c.toLocaleString();
   document.getElementById('st-cntry').textContent=co;
-  setInterval(()=>{c+=Math.floor(Math.random()*3)+1;document.getElementById('st-cit').textContent=c.toLocaleString();},4000);
   renderLaws();renderUNLetter();
 }
 function renderLaws(){
