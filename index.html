@@ -2,644 +2,402 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>AllOneKids — The Country Run By Kids</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>KidRising Nation 🌍 — The First Country for Every Child on Earth</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
-:root{--red:#ff4444;--blue:#4488ff;--green:#44ff88;--gold:#ffcc00;--purple:#cc44ff;}
-body{background:#050510;color:#fff;font-family:'Courier New',monospace;overflow-x:hidden;}
-
-/* NAV */
-nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:14px 24px;background:rgba(5,5,16,0.95);border-bottom:1px solid #ffffff11;backdrop-filter:blur(10px);}
-.nav-logo{font-size:1rem;font-weight:900;letter-spacing:4px;background:linear-gradient(90deg,var(--gold),var(--red));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
-.nav-links{display:flex;gap:10px;}
-.nav-btn{padding:8px 18px;border:none;border-radius:50px;font-size:0.55rem;font-weight:900;letter-spacing:3px;cursor:pointer;font-family:'Courier New',monospace;transition:all 0.2s;}
-.nav-btn.outline{background:transparent;border:1px solid rgba(255,255,255,0.15);color:#fff;}
-.nav-btn.outline:hover{border-color:var(--gold);color:var(--gold);}
-.nav-btn.fill{background:linear-gradient(135deg,var(--gold),var(--red));color:#000;}
-.nav-btn.fill:hover{transform:scale(1.05);}
-
-/* HERO */
-#hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:100px 20px 60px;position:relative;overflow:hidden;}
-.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,#1a0820 0%,#050510 70%);z-index:0;}
-.flag{font-size:5rem;margin-bottom:16px;animation:wave 3s ease-in-out infinite;}
-@keyframes wave{0%,100%{transform:rotate(-5deg);}50%{transform:rotate(5deg);}}
-.hero-content{position:relative;z-index:1;}
-.hero-tag{display:inline-block;font-size:0.55rem;letter-spacing:5px;color:var(--gold);border:1px solid rgba(255,204,0,0.3);padding:6px 18px;border-radius:50px;margin-bottom:20px;}
-.hero-title{font-size:clamp(3rem,14vw,9rem);font-weight:900;letter-spacing:8px;line-height:0.9;margin-bottom:20px;}
-.hero-title .k{background:linear-gradient(135deg,var(--gold),#ffaa00);-webkit-background-clip:text;-webkit-text-fill-color:transparent;display:block;}
-.hero-title .c{background:linear-gradient(135deg,var(--red),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;display:block;}
-.hero-sub{font-size:clamp(0.65rem,2.5vw,1rem);letter-spacing:4px;color:#aaaacc;margin-bottom:12px;max-width:550px;}
-.hero-const{font-size:clamp(0.55rem,1.5vw,0.75rem);letter-spacing:3px;color:var(--gold);padding:10px 24px;border:1px solid rgba(255,204,0,0.2);border-radius:50px;display:inline-block;margin-bottom:40px;}
-.join-big{padding:18px 60px;background:linear-gradient(135deg,var(--gold),var(--red));border:none;color:#000;font-size:1rem;font-weight:900;letter-spacing:6px;cursor:pointer;border-radius:50px;box-shadow:0 0 40px #ffcc0044;transition:all 0.2s;font-family:'Courier New',monospace;}
-.join-big:hover{transform:scale(1.07);box-shadow:0 0 60px #ffcc0088;}
-
-/* CITIZEN COUNT */
-#citizens-bar{padding:50px 20px;text-align:center;}
-.cit-box{display:inline-flex;gap:40px;background:rgba(255,204,0,0.04);border:1px solid rgba(255,204,0,0.15);border-radius:20px;padding:28px 48px;flex-wrap:wrap;justify-content:center;}
-.cit-stat{text-align:center;}
-.cit-num{font-size:2.5rem;font-weight:900;background:linear-gradient(135deg,var(--gold),var(--red));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
-.cit-label{font-size:0.5rem;letter-spacing:4px;color:#555544;margin-top:4px;}
-
-/* CONSTITUTION */
-#constitution{padding:80px 20px;text-align:center;}
-.const-box{max-width:640px;margin:0 auto;background:rgba(255,204,0,0.03);border:2px solid rgba(255,204,0,0.15);border-radius:24px;padding:48px 32px;}
-.const-title{font-size:clamp(1rem,4vw,1.6rem);font-weight:900;letter-spacing:6px;color:var(--gold);margin-bottom:8px;}
-.const-sub{font-size:0.55rem;letter-spacing:3px;color:#555544;margin-bottom:32px;}
-.law{display:flex;align-items:flex-start;gap:16px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,0.04);text-align:left;}
-.law:last-child{border-bottom:none;}
-.law-num{font-size:1.5rem;font-weight:900;color:var(--gold);min-width:36px;}
-.law-text h3{font-size:0.7rem;letter-spacing:4px;color:#fff;margin-bottom:4px;}
-.law-text p{font-size:0.55rem;letter-spacing:2px;color:#888877;line-height:2;}
-
-/* IDEAS BOARD */
-#ideas{padding:80px 20px;border-top:1px solid #ffffff06;}
-.section-title{text-align:center;font-size:clamp(1rem,4vw,1.8rem);font-weight:900;letter-spacing:6px;margin-bottom:8px;}
-.section-sub{text-align:center;font-size:0.55rem;letter-spacing:4px;color:#444466;margin-bottom:40px;}
-.ideas-header{display:flex;justify-content:space-between;align-items:center;max-width:800px;margin:0 auto 20px;flex-wrap:wrap;gap:12px;}
-.post-idea-btn{padding:10px 28px;background:linear-gradient(135deg,var(--blue),var(--purple));border:none;color:#fff;font-size:0.6rem;font-weight:900;letter-spacing:3px;cursor:pointer;border-radius:50px;font-family:'Courier New',monospace;transition:all 0.2s;}
-.post-idea-btn:hover{transform:scale(1.05);}
-.ideas-grid{display:flex;flex-direction:column;gap:12px;max-width:800px;margin:0 auto;}
-.idea-card{background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.07);border-radius:16px;padding:20px 24px;display:flex;align-items:center;gap:16px;transition:all 0.2s;}
-.idea-card:hover{border-color:var(--gold);background:rgba(255,204,0,0.04);}
-.idea-vote{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:48px;}
-.vote-btn{background:none;border:1px solid rgba(255,255,255,0.1);border-radius:50%;width:32px;height:32px;color:#888;font-size:0.8rem;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;justify-content:center;}
-.vote-btn:hover,.vote-btn.voted{border-color:var(--gold);color:var(--gold);background:rgba(255,204,0,0.1);}
-.vote-count{font-size:0.8rem;font-weight:900;color:#fff;}
-.idea-content{flex:1;}
-.idea-title{font-size:0.75rem;font-weight:900;letter-spacing:3px;color:#fff;margin-bottom:4px;}
-.idea-desc{font-size:0.55rem;letter-spacing:1px;color:#777788;line-height:1.8;}
-.idea-author{font-size:0.45rem;letter-spacing:3px;color:#444455;margin-top:6px;}
-.idea-badge{font-size:0.45rem;letter-spacing:3px;padding:3px 10px;border-radius:50px;font-weight:900;}
-.badge-top{background:var(--gold);color:#000;}
-.badge-new{background:var(--green);color:#000;}
-
-/* POST IDEA MODAL */
-#idea-modal{display:none;position:fixed;inset:0;z-index:200;background:rgba(0,0,0,0.92);backdrop-filter:blur(10px);align-items:center;justify-content:center;padding:20px;}
-#idea-modal.open{display:flex;}
-.idea-box{background:#080512;border:1px solid rgba(255,204,0,0.2);border-radius:24px;max-width:500px;width:100%;padding:40px;position:relative;}
-.idea-box-title{font-size:1.1rem;font-weight:900;letter-spacing:5px;color:var(--gold);margin-bottom:6px;}
-.idea-box-sub{font-size:0.55rem;letter-spacing:3px;color:#555544;margin-bottom:28px;}
-.form-input{width:100%;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:14px 18px;color:#fff;font-size:0.75rem;letter-spacing:1px;font-family:'Courier New',monospace;outline:none;margin-bottom:12px;transition:border 0.2s;}
-.form-input:focus{border-color:var(--gold);}
-.submit-btn{width:100%;padding:14px;background:linear-gradient(135deg,var(--gold),var(--red));border:none;color:#000;font-size:0.75rem;font-weight:900;letter-spacing:5px;cursor:pointer;border-radius:50px;font-family:'Courier New',monospace;transition:all 0.2s;margin-top:4px;}
-.submit-btn:hover{transform:scale(1.02);}
-.modal-close{position:absolute;top:16px;right:20px;background:none;border:none;color:#888;font-size:1.2rem;cursor:pointer;}
-
-/* LEADERBOARD */
-#leaders{padding:80px 20px;border-top:1px solid #ffffff06;text-align:center;}
-.leader-list{max-width:600px;margin:0 auto;}
-.leader-item{display:flex;align-items:center;gap:16px;padding:16px 20px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);border-radius:12px;margin-bottom:10px;transition:all 0.2s;}
-.leader-item:hover{border-color:var(--gold);}
-.leader-rank{font-size:1.4rem;min-width:36px;text-align:center;}
-.leader-info{flex:1;text-align:left;}
-.leader-name{font-size:0.75rem;font-weight:900;letter-spacing:4px;color:#fff;}
-.leader-country{font-size:0.5rem;letter-spacing:3px;color:#444455;}
-.leader-votes{font-size:0.9rem;font-weight:900;color:var(--gold);}
-
-/* JOIN */
-#join{padding:80px 20px;text-align:center;border-top:1px solid #ffffff06;}
-.join-box{max-width:520px;margin:0 auto;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.07);border-radius:24px;padding:48px 32px;}
-.join-title{font-size:clamp(1.2rem,5vw,2rem);font-weight:900;letter-spacing:6px;margin-bottom:8px;background:linear-gradient(135deg,var(--gold),var(--red));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
-.join-sub{font-size:0.55rem;letter-spacing:3px;color:#555544;margin-bottom:32px;line-height:2;}
-.join-confirm{display:none;margin-top:20px;padding:20px;background:rgba(255,204,0,0.06);border:1px solid rgba(255,204,0,0.2);border-radius:12px;}
-.join-confirm-emoji{font-size:3rem;margin-bottom:8px;}
-.join-confirm-text{font-size:0.65rem;letter-spacing:3px;color:var(--gold);line-height:2;}
-
-/* FOOTER */
-footer{padding:32px 20px;text-align:center;border-top:1px solid #ffffff06;}
-footer p{font-size:0.5rem;letter-spacing:3px;color:#333344;}
-
-/* STAR PARTICLES */
-.star-p{position:fixed;pointer-events:none;animation:starFloat linear infinite;opacity:0;}
-@keyframes starFloat{0%{transform:translateY(100vh);opacity:0;}10%{opacity:0.8;}90%{opacity:0.6;}100%{transform:translateY(-40px);opacity:0;}}
-
-/* BADGES */
-#badges-section{padding:80px 20px;border-top:1px solid #ffffff06;text-align:center;}
-.badges-grid{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;max-width:700px;margin:0 auto;}
-.badge-card{background:rgba(255,255,255,0.02);border:2px solid rgba(255,255,255,0.06);border-radius:16px;padding:20px 16px;width:140px;text-align:center;transition:all 0.3s;}
-.badge-card.earned{border-color:var(--gold);background:rgba(255,204,0,0.06);box-shadow:0 0 20px #ffcc0022;}
-.badge-card.locked{opacity:0.4;filter:grayscale(1);}
-.badge-emoji{font-size:2.5rem;margin-bottom:8px;}
-.badge-name{font-size:0.6rem;font-weight:900;letter-spacing:3px;color:#fff;margin-bottom:4px;}
-.badge-desc{font-size:0.45rem;letter-spacing:2px;color:#666655;line-height:1.8;}
-
-/* CHAT */
-#chat-section{padding:80px 20px;border-top:1px solid #ffffff06;}
-.chat-box{max-width:700px;margin:0 auto;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.07);border-radius:20px;overflow:hidden;}
-.chat-messages{height:300px;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:10px;}
-.chat-msg{padding:10px 14px;background:rgba(255,255,255,0.03);border-radius:10px;max-width:80%;}
-.chat-msg.mine{align-self:flex-end;background:rgba(255,204,0,0.08);border:1px solid rgba(255,204,0,0.15);}
-.chat-author{font-size:0.45rem;letter-spacing:3px;color:var(--gold);margin-bottom:3px;}
-.chat-text{font-size:0.6rem;letter-spacing:1px;color:#ccccbb;line-height:1.6;}
-.chat-input-row{display:flex;gap:8px;padding:12px 16px;border-top:1px solid rgba(255,255,255,0.06);}
-.chat-input{flex:1;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:50px;padding:10px 18px;color:#fff;font-size:0.6rem;letter-spacing:1px;font-family:'Courier New',monospace;outline:none;}
-.chat-input:focus{border-color:var(--gold);}
-.chat-send{padding:10px 20px;background:linear-gradient(135deg,var(--gold),var(--red));border:none;color:#000;font-size:0.55rem;letter-spacing:3px;font-weight:900;cursor:pointer;border-radius:50px;font-family:'Courier New',monospace;}
-
-/* NEWS */
-#news-section{padding:80px 20px;border-top:1px solid #ffffff06;}
-.news-grid{display:flex;flex-direction:column;gap:12px;max-width:700px;margin:0 auto;}
-.news-card{background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.07);border-radius:16px;padding:20px 24px;transition:all 0.2s;cursor:pointer;}
-.news-card:hover{border-color:var(--gold);}
-.news-tag{font-size:0.45rem;letter-spacing:3px;color:var(--gold);margin-bottom:6px;}
-.news-title{font-size:0.75rem;font-weight:900;letter-spacing:3px;color:#fff;margin-bottom:6px;}
-.news-preview{font-size:0.55rem;letter-spacing:1px;color:#777788;line-height:1.8;}
-.news-author{font-size:0.45rem;letter-spacing:3px;color:#444455;margin-top:8px;}
-.post-news-btn{padding:10px 28px;background:linear-gradient(135deg,var(--gold),var(--red));border:none;color:#000;font-size:0.6rem;font-weight:900;letter-spacing:3px;cursor:pointer;border-radius:50px;font-family:'Courier New',monospace;transition:all 0.2s;margin-bottom:24px;}
-
-/* NEWS MODAL */
-#news-modal{display:none;position:fixed;inset:0;z-index:200;background:rgba(0,0,0,0.92);backdrop-filter:blur(10px);align-items:center;justify-content:center;padding:20px;}
-#news-modal.open{display:flex;}
-.news-box{background:#080512;border:1px solid rgba(255,204,0,0.2);border-radius:24px;max-width:500px;width:100%;padding:40px;position:relative;}
-
-/* BADGE TOAST */
-#badge-toast{position:fixed;top:80px;left:50%;transform:translateX(-50%);background:rgba(255,204,0,0.15);border:1px solid var(--gold);border-radius:50px;padding:12px 28px;font-size:0.65rem;letter-spacing:3px;color:var(--gold);z-index:500;display:none;text-align:center;}
+:root{--bg:#03020a;--gold:#ffcc00;--red:#ff2244;--blue:#2255ff;--green:#00ffaa;--purple:#bb33ff;--panel:rgba(255,255,255,0.03);--border:rgba(255,255,255,0.07);}
+body{background:var(--bg);color:#fff;font-family:'Segoe UI',Arial,sans-serif;min-height:100vh;overflow-x:hidden;}
+canvas#stars{position:fixed;inset:0;z-index:0;pointer-events:none;}
+#intro{position:fixed;inset:0;z-index:200;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;}
+.i-flag{font-size:5rem;margin-bottom:16px;animation:float 3s ease-in-out infinite;}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-12px);}}
+.i-top{font-size:0.42rem;letter-spacing:10px;color:#111122;margin-bottom:10px;}
+.i-title{font-size:clamp(2.5rem,12vw,6rem);font-weight:900;letter-spacing:3px;line-height:1;background:linear-gradient(135deg,var(--gold),var(--red),var(--purple),var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:6px;}
+.i-sub{font-size:0.5rem;letter-spacing:5px;color:#0d0d22;margin-bottom:10px;line-height:2.5;}
+.i-declare{font-size:0.6rem;color:#aaaabb;line-height:2.4;max-width:500px;margin:16px auto 28px;}
+.i-inp,.i-sel{width:min(320px,88vw);background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:50px;padding:14px 24px;color:#fff;font-size:0.72rem;letter-spacing:2px;outline:none;text-align:center;margin-bottom:10px;font-family:inherit;}
+.i-inp:focus{border-color:var(--gold);}
+.i-btn{padding:17px 56px;background:linear-gradient(135deg,var(--gold),var(--red));border:none;border-radius:50px;font-size:0.85rem;font-weight:900;letter-spacing:5px;cursor:pointer;color:#000;font-family:inherit;margin-top:8px;}
+#ceremony{position:fixed;inset:0;z-index:180;background:var(--bg);display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px;}
+.cer-flag{font-size:4rem;animation:float 2s ease-in-out infinite;}
+.cer-title{font-size:clamp(1.4rem,7vw,2.8rem);font-weight:900;letter-spacing:5px;background:linear-gradient(135deg,var(--gold),var(--red));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin:16px 0 8px;}
+.cer-citizen{font-size:clamp(1.8rem,9vw,4rem);font-weight:900;color:#fff;margin-bottom:8px;}
+.cer-num{font-size:0.5rem;letter-spacing:4px;color:var(--gold);margin-bottom:24px;}
+.cer-oath{font-size:0.6rem;color:#aaaabb;line-height:2.8;max-width:480px;margin-bottom:28px;}
+.cer-btn{padding:16px 48px;background:linear-gradient(135deg,var(--gold),var(--red));border:none;border-radius:50px;font-size:0.82rem;font-weight:900;letter-spacing:5px;cursor:pointer;color:#000;font-family:inherit;}
+nav{position:sticky;top:0;z-index:50;background:rgba(3,2,10,0.94);border-bottom:1px solid var(--border);backdrop-filter:blur(20px);padding:12px 16px;display:flex;align-items:center;gap:10px;}
+.nav-flag{font-size:1.3rem;}
+.nav-name{font-size:0.72rem;font-weight:900;letter-spacing:4px;background:linear-gradient(90deg,var(--gold),var(--red));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.nav-sp{flex:1;}
+.nav-cit{font-size:0.42rem;letter-spacing:3px;color:#222244;background:rgba(255,204,0,0.07);padding:4px 12px;border-radius:50px;border:1px solid rgba(255,204,0,0.12);}
+#tabs{display:flex;border-bottom:1px solid var(--border);background:rgba(3,2,10,0.9);position:sticky;top:53px;z-index:40;backdrop-filter:blur(20px);overflow-x:auto;}
+.tab{flex:1;min-width:60px;padding:12px 4px;text-align:center;font-size:0.42rem;letter-spacing:2px;color:#1a1a33;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:all 0.2s;}
+.tab.active{color:var(--gold);border-bottom-color:var(--gold);}
+#content{max-width:680px;margin:0 auto;padding:0 0 90px;position:relative;z-index:1;}
+.hero{padding:28px 16px;text-align:center;}
+.hero-flag{font-size:4rem;animation:float 3s ease-in-out infinite;display:block;margin-bottom:12px;}
+.hero-title{font-size:clamp(1.6rem,7vw,3rem);font-weight:900;letter-spacing:4px;background:linear-gradient(135deg,var(--gold),var(--red),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:6px;}
+.hero-sub{font-size:0.48rem;letter-spacing:4px;color:#1a1a33;margin-bottom:20px;}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px;}
+.sg{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:14px 8px;text-align:center;}
+.sg-n{font-size:clamp(1rem,4vw,1.6rem);font-weight:900;background:linear-gradient(135deg,var(--gold),var(--red));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.sg-l{font-size:0.36rem;letter-spacing:3px;color:#1a1a33;margin-top:3px;}
+.passport{background:linear-gradient(145deg,#0a0820,#130a2a);border:2px solid var(--gold);border-radius:20px;padding:28px;margin:12px 16px;position:relative;overflow:hidden;}
+.pp-shimmer{position:absolute;inset:0;background:linear-gradient(135deg,transparent 40%,rgba(255,204,0,0.04) 50%,transparent 60%);pointer-events:none;}
+.pp-top{display:flex;align-items:center;gap:14px;margin-bottom:20px;}
+.pp-flag{font-size:2.5rem;}
+.pp-titles{flex:1;}
+.pp-nation{font-size:0.42rem;letter-spacing:6px;color:var(--gold);}
+.pp-doc{font-size:0.72rem;font-weight:900;letter-spacing:4px;color:#fff;}
+.pp-photo{width:60px;height:60px;border-radius:50%;background:rgba(255,204,0,0.1);border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:2rem;}
+.pp-field{margin-bottom:10px;}
+.pp-label{font-size:0.38rem;letter-spacing:4px;color:#1a1a33;}
+.pp-value{font-size:0.72rem;font-weight:700;color:#fff;letter-spacing:2px;}
+.pp-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;}
+.pp-barcode{font-size:0.38rem;letter-spacing:1px;color:#0a0820;background:var(--gold);padding:8px 16px;border-radius:6px;font-family:monospace;text-align:center;margin-top:14px;}
+.pp-btn{width:100%;padding:13px;background:linear-gradient(135deg,var(--gold),var(--red));border:none;border-radius:12px;font-size:0.65rem;font-weight:900;letter-spacing:4px;cursor:pointer;color:#000;font-family:inherit;margin-top:12px;}
+.const-card{background:linear-gradient(145deg,rgba(255,204,0,0.04),rgba(204,68,255,0.04));border:1px solid rgba(255,204,0,0.12);border-radius:20px;padding:24px;margin:8px 16px;}
+.const-hd{font-size:0.5rem;letter-spacing:6px;color:var(--gold);margin-bottom:12px;}
+.const-title{font-size:clamp(1rem,4vw,1.5rem);font-weight:900;color:#fff;margin-bottom:16px;line-height:1.5;}
+.article{border-left:2px solid rgba(255,204,0,0.2);padding:10px 14px;margin-bottom:10px;}
+.art-num{font-size:0.4rem;letter-spacing:4px;color:var(--gold);margin-bottom:4px;}
+.art-text{font-size:0.6rem;color:#aaaabb;line-height:2.2;}
+.art-text strong{color:#fff;}
+.sign-area{margin-top:20px;border-top:1px solid var(--border);padding-top:16px;}
+.sign-inp{width:100%;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:12px;padding:12px 16px;color:#fff;font-size:0.65rem;letter-spacing:2px;outline:none;margin-bottom:8px;font-family:inherit;}
+.sign-btn{width:100%;padding:14px;background:linear-gradient(135deg,var(--gold),var(--purple));border:none;border-radius:12px;font-size:0.68rem;font-weight:900;letter-spacing:4px;cursor:pointer;color:#000;font-family:inherit;}
+.sig-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;}
+.sig{background:rgba(255,204,0,0.06);border:1px solid rgba(255,204,0,0.12);border-radius:50px;padding:4px 12px;font-size:0.45rem;letter-spacing:2px;color:#ccbbaa;}
+.un-card{background:var(--panel);border:1px solid var(--border);border-radius:20px;padding:22px;margin:8px 16px;}
+.un-hd{font-size:0.48rem;letter-spacing:5px;color:var(--green);margin-bottom:8px;}
+.un-title{font-size:0.9rem;font-weight:900;color:#fff;margin-bottom:10px;line-height:1.5;}
+.un-body{font-size:0.58rem;color:#aaaabb;line-height:2.3;margin-bottom:14px;}
+.step-row{display:flex;gap:12px;margin-bottom:12px;align-items:flex-start;}
+.step-num{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--red));display:flex;align-items:center;justify-content:center;font-size:0.55rem;font-weight:900;color:#000;flex-shrink:0;}
+.step-text{font-size:0.56rem;color:#aaaabb;line-height:2;padding-top:4px;}
+.step-text strong{color:#fff;}
+.un-btn{width:100%;padding:14px;background:rgba(0,255,170,0.08);border:1px solid rgba(0,255,170,0.2);border-radius:12px;font-size:0.62rem;font-weight:700;letter-spacing:4px;color:var(--green);cursor:pointer;font-family:inherit;margin-top:6px;}
+.anthem-card{background:var(--panel);border:1px solid var(--border);border-radius:20px;padding:24px;margin:8px 16px;text-align:center;}
+.ant-title{font-size:0.48rem;letter-spacing:6px;color:var(--purple);margin-bottom:12px;}
+.ant-lyrics{font-size:0.65rem;color:#aaaabb;line-height:3;font-style:italic;text-align:left;}
+.ant-lyrics strong{color:var(--gold);font-style:normal;}
+.ant-btn{padding:13px 36px;background:linear-gradient(135deg,var(--purple),var(--blue));border:none;border-radius:50px;font-size:0.62rem;font-weight:900;letter-spacing:4px;cursor:pointer;color:#fff;font-family:inherit;margin-top:16px;}
+.coin-card{background:linear-gradient(145deg,rgba(255,204,0,0.08),rgba(255,68,136,0.05));border:1px solid rgba(255,204,0,0.15);border-radius:20px;padding:24px;margin:8px 16px;}
+.coin-hd{font-size:0.48rem;letter-spacing:5px;color:var(--gold);margin-bottom:10px;}
+.coin-display{font-size:3rem;text-align:center;margin:16px 0;animation:float 3s ease-in-out infinite;}
+.coin-name{font-size:1.2rem;font-weight:900;text-align:center;color:var(--gold);letter-spacing:4px;}
+.coin-body{font-size:0.58rem;color:#aaaabb;line-height:2.3;margin-top:12px;}
+.coin-earn{background:rgba(255,204,0,0.05);border:1px solid rgba(255,204,0,0.1);border-radius:14px;padding:14px;margin-top:12px;}
+.earn-row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid rgba(255,255,255,0.04);font-size:0.52rem;}
+.earn-row:last-child{border-bottom:none;}
+.earn-act{color:#aaaabb;}.earn-amt{color:var(--gold);font-weight:700;}
+.coin-bal{text-align:center;font-size:2rem;font-weight:900;color:var(--gold);margin:12px 0;}
+.coin-lbl{text-align:center;font-size:0.42rem;letter-spacing:4px;color:#1a1a33;}
+#bnav{position:fixed;bottom:0;left:0;right:0;z-index:50;background:rgba(3,2,10,0.96);border-top:1px solid var(--border);backdrop-filter:blur(20px);display:flex;justify-content:space-around;padding:10px 0 14px;}
+.bn{display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:4px 8px;border-radius:10px;}
+.bn.active,.bn:hover{background:rgba(255,204,0,0.07);}
+.bn-i{font-size:1.3rem;}.bn-l{font-size:0.35rem;letter-spacing:2px;color:#1a1a33;}
+.bn.active .bn-l{color:var(--gold);}
+#main{display:none;flex-direction:column;min-height:100vh;}
+.section-hd{font-size:0.44rem;letter-spacing:6px;color:#1a1a33;padding:14px 16px 6px;}
 </style>
 </head>
 <body>
-
-<nav>
-  <div class="nav-logo">🏴 ALLONEKIDS</div>
-  <div class="nav-links">
-    <button class="nav-btn outline" onclick="document.getElementById('ideas').scrollIntoView({behavior:'smooth'})">💡 IDEAS</button>
-    <button class="nav-btn outline" onclick="document.getElementById('leaders').scrollIntoView({behavior:'smooth'})">🏆 LEADERS</button>
-    <button class="nav-btn fill" onclick="document.getElementById('join').scrollIntoView({behavior:'smooth'})">JOIN NOW</button>
-    <button class="nav-btn outline" onclick="openAdmin()" style="border-color:rgba(255,50,50,0.4);color:#ff4444;">👑 ADMIN</button>
-  </div>
-</nav>
-
-<!-- HERO -->
-<section id="hero">
-  <div class="hero-bg"></div>
-  <div class="hero-content">
-    <div class="flag">🏴</div>
-    <div class="hero-tag">🌍 THE COUNTRY RUN BY KIDS</div>
-    <h1 class="hero-title">
-      <span class="k">KID</span>
-      <span class="c">COUNTRY</span>
-    </h1>
-    <p class="hero-sub">NO ADULTS IN CHARGE. KIDS MAKE THE RULES. KIDS CHANGE THE WORLD.</p>
-    <div class="hero-const">ARTICLE 1: EVERY KID HAS A VOICE THAT MATTERS</div>
-    <button class="join-big" onclick="document.getElementById('join').scrollIntoView({behavior:'smooth'})">🏴 BECOME A CITIZEN</button>
-  </div>
-</section>
-
-<!-- CITIZEN COUNT -->
-<section id="citizens-bar">
-  <div class="cit-box">
-    <div class="cit-stat"><div class="cit-num" id="cit-count">1</div><div class="cit-label">CITIZENS</div></div>
-    <div class="cit-stat"><div class="cit-num" id="idea-count">3</div><div class="cit-label">IDEAS SUBMITTED</div></div>
-    <div class="cit-stat"><div class="cit-num">FREE</div><div class="cit-label">FOREVER</div></div>
-  </div>
-</section>
-
-<!-- CONSTITUTION -->
-<section id="constitution">
-  <div class="const-box">
-    <div class="const-title">📜 THE KID CONSTITUTION</div>
-    <div class="const-sub">WRITTEN BY KIDS · FOR KIDS · FOREVER</div>
-    <div class="law">
-      <div class="law-num">1</div>
-      <div class="law-text"><h3>EVERY KID HAS A VOICE</h3><p>No idea is too small. No kid is too young. Every citizen can speak and be heard.</p></div>
-    </div>
-    <div class="law">
-      <div class="law-num">2</div>
-      <div class="law-text"><h3>KIDS DECIDE TOGETHER</h3><p>We vote on ideas. The most votes wins. Democracy for kids, by kids.</p></div>
-    </div>
-    <div class="law">
-      <div class="law-num">3</div>
-      <div class="law-text"><h3>NO BULLYING — EVER</h3><p>AllOneKids is a safe place. Anyone who is mean gets removed. Kindness is law.</p></div>
-    </div>
-    <div class="law">
-      <div class="law-num">4</div>
-      <div class="law-text"><h3>DISABLED KIDS ARE EQUAL</h3><p>Every kid — disabled or not — has the same rights and the same voice in AllOneKids.</p></div>
-    </div>
-    <div class="law">
-      <div class="law-num">5</div>
-      <div class="law-text"><h3>KIDS CAN CHANGE THE WORLD</h3><p>We are not too young. We are not too small. AllOneKids proves kids can do anything.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- IDEAS BOARD -->
-<section id="ideas">
-  <div class="section-title">💡 IDEAS BOARD</div>
-  <div class="section-sub">POST YOUR IDEA · THE WORLD VOTES · THE BEST IDEAS WIN</div>
-  <div class="ideas-header" style="max-width:800px;margin:0 auto 20px;display:flex;justify-content:flex-end;">
-    <button class="post-idea-btn" onclick="openIdeaModal()">+ POST YOUR IDEA</button>
-  </div>
-  <div class="ideas-grid" id="ideas-grid"></div>
-</section>
-
-<!-- LEADERS -->
-<section id="leaders" style="padding:80px 20px;border-top:1px solid #ffffff06;text-align:center;">
-  <div class="section-title">🏆 TOP CITIZENS</div>
-  <div class="section-sub">KIDS WITH THE MOST VOTES ON THEIR IDEAS</div>
-  <div class="leader-list" id="leader-list" style="max-width:600px;margin:0 auto;"></div>
-</section>
-
-<!-- BADGES -->
-<section id="badges-section">
-  <div class="section-title">🎖️ BADGES</div>
-  <div class="section-sub">EARN BADGES BY BEING AN ACTIVE CITIZEN</div>
-  <div class="badges-grid" id="badges-grid"></div>
-</section>
-
-<!-- CHAT -->
-<section id="chat-section">
-  <div class="section-title" style="text-align:center;">💬 CITIZEN CHAT</div>
-  <div class="section-sub" style="text-align:center;">TALK WITH KIDS FROM ALL OVER THE WORLD</div>
-  <div class="chat-box">
-    <div class="chat-messages" id="chat-messages"></div>
-    <div class="chat-input-row">
-      <input class="chat-input" id="chat-input" placeholder="Type a message... (join first to chat)" maxlength="120">
-      <button class="chat-send" onclick="sendChat()">SEND</button>
-    </div>
-  </div>
-</section>
-
-<!-- NEWS -->
-<section id="news-section">
-  <div class="section-title" style="text-align:center;">📰 KID NEWS</div>
-  <div class="section-sub" style="text-align:center;">NEWS WRITTEN BY KIDS · FOR KIDS</div>
-  <div style="text-align:center;margin-bottom:24px;">
-    <button class="post-news-btn" onclick="openNewsModal()">✏️ WRITE A STORY</button>
-  </div>
-  <div class="news-grid" id="news-grid"></div>
-</section>
-
-<!-- JOIN -->
-<section id="join">
-  <div class="join-box">
-    <div class="join-title">BECOME A CITIZEN</div>
-    <div class="join-sub">Join AllOneKids. Post ideas. Vote. Change the world.<br>No adults required.</div>
-    <input class="form-input" id="j-name" type="text" placeholder="Pick a username (e.g. OliverKRG)">
-    <input class="form-input" id="j-age" type="number" placeholder="Your age (1-18)" min="1" max="18">
-    <input class="form-input" id="j-country" type="text" placeholder="Your country">
-    <button class="submit-btn" onclick="joinCountry()">🏴 BECOME A CITIZEN</button>
-    <div class="join-confirm" id="join-confirm">
-      <div class="join-confirm-emoji">🏴</div>
-      <div class="join-confirm-text" id="join-confirm-text">WELCOME TO ALLONEKIDS!<br>YOU ARE CITIZEN #1</div>
-    </div>
-  </div>
-</section>
-
-<!-- ADMIN PANEL -->
-<section id="admin-panel" style="display:none;padding:80px 20px;border-top:2px solid rgba(255,50,50,0.3);">
-  <div style="max-width:700px;margin:0 auto;background:rgba(255,50,50,0.04);border:1px solid rgba(255,50,50,0.2);border-radius:24px;padding:40px;">
-    <div style="font-size:1.2rem;font-weight:900;letter-spacing:6px;color:#ff4444;margin-bottom:24px;">👑 ADMIN PANEL</div>
-    <div style="font-size:0.6rem;letter-spacing:4px;color:#ff4444;margin-bottom:12px;">📢 ANNOUNCEMENT</div>
-    <div style="display:flex;gap:8px;margin-bottom:32px;">
-      <input id="admin-announce-input" class="form-input" type="text" placeholder="Send announcement to all citizens..." style="margin-bottom:0;">
-      <button onclick="adminAnnounce()" style="padding:10px 20px;background:#ff4444;border:none;color:#fff;font-size:0.55rem;letter-spacing:3px;font-weight:900;cursor:pointer;border-radius:50px;font-family:'Courier New',monospace;white-space:nowrap;">SEND</button>
-    </div>
-    <div style="font-size:0.6rem;letter-spacing:4px;color:#ff4444;margin-bottom:12px;">👥 MEMBERS (<span id="admin-member-count"></span>)</div>
-    <div id="admin-members" style="margin-bottom:32px;max-height:200px;overflow-y:auto;"></div>
-    <div style="font-size:0.6rem;letter-spacing:4px;color:#ff4444;margin-bottom:12px;">💡 IDEAS</div>
-    <div id="admin-ideas" style="max-height:200px;overflow-y:auto;"></div>
-  </div>
-</section>
-
-<footer>
-  <p>ALLONEKIDS · FOUNDED BY OLIVER VO · AGE 10 · NO ADULTS IN CHARGE · FREE FOREVER</p>
-</footer>
-
-<div id="badge-toast"></div>
-
-<!-- NEWS MODAL -->
-<div id="news-modal">
-  <div class="news-box">
-    <button class="modal-close" onclick="closeNewsModal()" style="position:absolute;top:16px;right:20px;background:none;border:none;color:#888;font-size:1.2rem;cursor:pointer;">✕</button>
-    <div class="idea-box-title">📰 WRITE A STORY</div>
-    <div class="idea-box-sub">SHARE NEWS FROM YOUR WORLD</div>
-    <input class="form-input" id="n-title" type="text" placeholder="Story headline">
-    <textarea class="form-input" id="n-body" rows="4" placeholder="Write your story..." style="resize:none;"></textarea>
-    <input class="form-input" id="n-author" type="text" placeholder="Your username">
-    <input class="form-input" id="n-country" type="text" placeholder="Your country">
-    <button class="submit-btn" onclick="postNews()">📰 PUBLISH STORY</button>
-  </div>
+<canvas id="stars"></canvas>
+<div id="intro">
+  <div class="i-flag">🌍</div>
+  <div class="i-top">THE FIRST COUNTRY BUILT BY A CHILD</div>
+  <div class="i-title">KidRising<br>Nation</div>
+  <div class="i-sub">2,000,000,000 KIDS · ZERO COUNTRIES · UNTIL NOW.</div>
+  <div class="i-declare">"We, the children of earth, hereby declare ourselves a nation. We have no land, but we have each other. We have no army, but we have our voices. We will be recognized."</div>
+  <input class="i-inp" id="i-name" placeholder="Your name, Citizen" maxlength="16">
+  <select class="i-sel" id="i-country">
+    <option value="">🌍 Your country of origin</option>
+    <option>🇺🇸 United States</option><option>🇬🇧 United Kingdom</option><option>🇨🇦 Canada</option>
+    <option>🇦🇺 Australia</option><option>🇮🇳 India</option><option>🇧🇷 Brazil</option>
+    <option>🇲🇽 Mexico</option><option>🇫🇷 France</option><option>🇩🇪 Germany</option>
+    <option>🇯🇵 Japan</option><option>🇰🇷 South Korea</option><option>🇿🇦 South Africa</option>
+    <option>🇳🇬 Nigeria</option><option>🇪🇬 Egypt</option><option>🇦🇷 Argentina</option>
+    <option>🇮🇩 Indonesia</option><option>🇵🇭 Philippines</option><option>🇵🇰 Pakistan</option>
+    <option>🇸🇦 Saudi Arabia</option><option>🇹🇷 Turkey</option><option>🇮🇹 Italy</option>
+    <option>🇪🇸 Spain</option><option>🇷🇺 Russia</option><option>🇳🇱 Netherlands</option>
+    <option>🇸🇪 Sweden</option><option>🇰🇪 Kenya</option><option>🇬🇭 Ghana</option>
+    <option>🇨🇴 Colombia</option><option>🌍 Other</option>
+  </select>
+  <button class="i-btn" onclick="apply()">🌍 BECOME A CITIZEN</button>
 </div>
-
-<!-- IDEA MODAL -->
-<div id="idea-modal">
-  <div class="idea-box">
-    <button class="modal-close" onclick="closeIdeaModal()">✕</button>
-    <div class="idea-box-title">💡 POST YOUR IDEA</div>
-    <div class="idea-box-sub">WHAT WOULD YOU CHANGE ABOUT THE WORLD?</div>
-    <input class="form-input" id="i-title" type="text" placeholder="Your idea in one sentence">
-    <textarea class="form-input" id="i-desc" rows="3" placeholder="Tell us more about your idea..." style="resize:none;"></textarea>
-    <input class="form-input" id="i-name" type="text" placeholder="Your username (e.g. OliverKRG)">
-    <input class="form-input" id="i-country" type="text" placeholder="Your country">
-    <button class="submit-btn" onclick="postIdea()">🚀 SUBMIT IDEA</button>
-  </div>
+<div id="ceremony">
+  <div class="cer-flag">🌍</div>
+  <div class="cer-title">WELCOME, CITIZEN</div>
+  <div class="cer-citizen" id="cer-name">-</div>
+  <div class="cer-num" id="cer-num">CITIZEN #000000</div>
+  <div class="cer-oath">"I declare myself a citizen of KidRising Nation —<br>the first country ever built by children, for children.<br><br>I will speak for the kids who have no voice.<br>I will vote for the world I want to live in.<br>I will never give up on a better earth.<br><br>I am KidRising. I am a nation."</div>
+  <button class="cer-btn" onclick="enterNation()">⚡ I AM A CITIZEN</button>
 </div>
-
-<script>
-// DEFAULT IDEAS
-const DEFAULT_IDEAS = [];
-
-let ideas = [...DEFAULT_IDEAS, ...JSON.parse(localStorage.getItem('kc_ideas')||'[]')];
-let citizens = JSON.parse(localStorage.getItem('kc_citizens')||'[]');
-let votedIds = JSON.parse(localStorage.getItem('kc_voted')||'[]');
-
-function saveIdeas(){
-  const userIdeas = ideas.filter(i=>i.id>100);
-  localStorage.setItem('kc_ideas',JSON.stringify(userIdeas));
-}
-
-function renderIdeas(){
-  const sorted = [...ideas].sort((a,b)=>b.votes-a.votes);
-  document.getElementById('ideas-grid').innerHTML = sorted.map((idea,i)=>`
-    <div class="idea-card">
-      <div class="idea-vote">
-        <button class="vote-btn ${votedIds.includes(idea.id)?'voted':''}" onclick="vote(${idea.id})">▲</button>
-        <div class="vote-count">${idea.votes}</div>
-      </div>
-      <div class="idea-content">
-        <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
-          ${i===0?'<span class="idea-badge badge-top">🏆 TOP IDEA</span>':''}
-          ${idea.id>100?'<span class="idea-badge badge-new">✨ NEW</span>':''}
+<div id="main">
+  <nav>
+    <div class="nav-flag">🌍</div>
+    <div class="nav-name">KIDRISING NATION</div>
+    <div class="nav-sp"></div>
+    <div class="nav-cit" id="nav-cit">CITIZEN</div>
+  </nav>
+  <div id="tabs">
+    <div class="tab active" onclick="showTab('home',this)">🌍 NATION</div>
+    <div class="tab" onclick="showTab('passport',this)">📘 PASSPORT</div>
+    <div class="tab" onclick="showTab('const',this)">📜 LAWS</div>
+    <div class="tab" onclick="showTab('un',this)">🏛️ UN</div>
+    <div class="tab" onclick="showTab('anthem',this)">🎵 ANTHEM</div>
+    <div class="tab" onclick="showTab('coin',this)">🪙 COIN</div>
+  </div>
+  <div id="content">
+    <div id="tab-home">
+      <div class="hero">
+        <span class="hero-flag">🌍</span>
+        <div class="hero-title">KidRising Nation</div>
+        <div class="hero-sub">THE FIRST COUNTRY FOR EVERY CHILD ON EARTH</div>
+        <div class="stats-grid">
+          <div class="sg"><div class="sg-n" id="st-cit">0</div><div class="sg-l">CITIZENS</div></div>
+          <div class="sg"><div class="sg-n" id="st-cntry">0</div><div class="sg-l">COUNTRIES</div></div>
+          <div class="sg"><div class="sg-n" id="st-laws">12</div><div class="sg-l">LAWS PASSED</div></div>
         </div>
-        <div class="idea-title">${idea.title}</div>
-        <div class="idea-desc">${idea.desc}</div>
-        <div class="idea-author">BY ${idea.author.toUpperCase()} · ${idea.country.toUpperCase()}</div>
+      </div>
+      <div class="section-hd">🌍 WHAT WE ARE</div>
+      <div class="un-card">
+        <div class="un-body">KidRising Nation is the first country in history with no land, no army, and no adults in charge. Just 2 billion kids united under one flag, one constitution, and one mission: to be recognized by every government on earth.<br><br>Like the Sovereign Order of Malta, we are a nation without borders. Our territory is the internet. Our citizens are children. Our power is our numbers.<br><br><strong style="color:#fff;">When we have enough citizens, we will apply to the United Nations for official observer status — the same status held by Palestine and the Vatican.</strong></div>
+      </div>
+      <div class="section-hd">🗺️ OUR TERRITORY</div>
+      <div class="un-card" style="text-align:center;">
+        <div style="font-size:3.5rem;margin-bottom:8px;">🌐</div>
+        <div style="font-size:0.65rem;color:#aaaabb;line-height:2.5;">Our territory is everywhere a child exists.<br>Every bedroom. Every classroom. Every village.<br>Every hospital. Every refugee camp.<br><strong style="color:#fff;">Wherever there is a child, there is KidRising Nation.</strong></div>
+      </div>
+      <div class="section-hd">🚀 OUR GOALS</div>
+      <div class="un-card">
+        <div class="step-row"><div class="step-num">1</div><div class="step-text"><strong>1 million citizens</strong> — enough to demand global attention</div></div>
+        <div class="step-row"><div class="step-num">2</div><div class="step-text"><strong>Apply to the UN</strong> for non-member observer state status</div></div>
+        <div class="step-row"><div class="step-num">3</div><div class="step-text"><strong>Issue real passports</strong> recognized by KidRising embassies in every country</div></div>
+        <div class="step-row"><div class="step-num">4</div><div class="step-text"><strong>Send a Kid Delegate</strong> to speak at the UN General Assembly</div></div>
+        <div class="step-row"><div class="step-num">5</div><div class="step-text"><strong>Pass the Kid Rights Act</strong> — every member nation must protect its children</div></div>
       </div>
     </div>
-  `).join('');
-  document.getElementById('idea-count').textContent = ideas.length;
-}
-
-function vote(id){
-  if(votedIds.includes(id)){
-    // unvote
-    votedIds = votedIds.filter(v=>v!==id);
-    ideas.find(i=>i.id===id).votes--;
-  } else {
-    votedIds.push(id);
-    ideas.find(i=>i.id===id).votes++;
-  }
-  localStorage.setItem('kc_voted',JSON.stringify(votedIds));
-  saveIdeas();
-  renderIdeas();
-  renderLeaders();
-  checkBadges();
-}
-
-function openIdeaModal(){document.getElementById('idea-modal').classList.add('open');}
-function closeIdeaModal(){document.getElementById('idea-modal').classList.remove('open');}
-document.getElementById('idea-modal').addEventListener('click',e=>{if(e.target===document.getElementById('idea-modal'))closeIdeaModal();});
-
-function postIdea(){
-  const title=document.getElementById('i-title').value.trim();
-  const desc=document.getElementById('i-desc').value.trim();
-  const name=document.getElementById('i-name').value.trim();
-  const country=document.getElementById('i-country').value.trim();
-  if(!title||!name||!country){alert('Please fill in your idea, username, and country!');return;}
-  const newIdea={id:Date.now(),title,desc:desc||'A great idea from a AllOneKids citizen.',author:name,country,votes:1,voted:false};
-  ideas.unshift(newIdea);
-  votedIds.push(newIdea.id);
-  localStorage.setItem('kc_voted',JSON.stringify(votedIds));
-  saveIdeas();
-  renderIdeas();
-  renderLeaders();
-  closeIdeaModal();
-  document.getElementById('i-title').value='';
-  document.getElementById('i-desc').value='';
-  document.getElementById('i-name').value='';
-  document.getElementById('i-country').value='';
-  document.getElementById('ideas').scrollIntoView({behavior:'smooth'});
-  checkBadges();
-}
-
-function renderLeaders(){
-  const authorVotes={};
-  ideas.forEach(i=>{
-    if(!authorVotes[i.author]) authorVotes[i.author]={name:i.author,country:i.country,votes:0};
-    authorVotes[i.author].votes+=i.votes;
-  });
-  const sorted=Object.values(authorVotes).sort((a,b)=>b.votes-a.votes).slice(0,5);
-  const medals=['🥇','🥈','🥉','4️⃣','5️⃣'];
-  document.getElementById('leader-list').innerHTML=sorted.map((l,i)=>`
-    <div class="leader-item">
-      <div class="leader-rank">${medals[i]}</div>
-      <div class="leader-info">
-        <div class="leader-name">${l.name.toUpperCase()}</div>
-        <div class="leader-country">${l.country.toUpperCase()}</div>
+    <div id="tab-passport" style="display:none;">
+      <div class="section-hd">📘 YOUR OFFICIAL PASSPORT</div>
+      <div class="passport">
+        <div class="pp-shimmer"></div>
+        <div class="pp-top">
+          <div class="pp-flag">🌍</div>
+          <div class="pp-titles"><div class="pp-nation">KIDRISING NATION</div><div class="pp-doc">PASSPORT</div></div>
+          <div class="pp-photo">⚡</div>
+        </div>
+        <div class="pp-grid">
+          <div class="pp-field"><div class="pp-label">NAME</div><div class="pp-value" id="pp-name">-</div></div>
+          <div class="pp-field"><div class="pp-label">CITIZEN NUMBER</div><div class="pp-value" id="pp-num">-</div></div>
+          <div class="pp-field"><div class="pp-label">COUNTRY OF ORIGIN</div><div class="pp-value" id="pp-country">-</div></div>
+          <div class="pp-field"><div class="pp-label">DATE OF ISSUE</div><div class="pp-value" id="pp-date">-</div></div>
+          <div class="pp-field"><div class="pp-label">RANK</div><div class="pp-value">FOUNDING CITIZEN</div></div>
+          <div class="pp-field"><div class="pp-label">EXPIRES</div><div class="pp-value">NEVER</div></div>
+        </div>
+        <div class="pp-barcode" id="pp-barcode">KRN-000000-XX</div>
+        <button class="pp-btn" onclick="printPassport()">🖨️ PRINT MY PASSPORT</button>
       </div>
-      <div class="leader-votes">${l.votes} VOTES</div>
     </div>
-  `).join('');
-}
+    <div id="tab-const" style="display:none;">
+      <div class="section-hd">📜 THE KIDRISING CONSTITUTION</div>
+      <div class="const-card">
+        <div class="const-hd">PREAMBLE</div>
+        <div class="const-title">We, the children of earth, in order to form a more just world, establish this Constitution of KidRising Nation.</div>
+        <div class="article"><div class="art-num">ARTICLE I — THE RIGHT TO BE HEARD</div><div class="art-text">Every child has the right to speak and be listened to. <strong>No law affecting children shall be passed without consulting children.</strong></div></div>
+        <div class="article"><div class="art-num">ARTICLE II — THE RIGHT TO LEARN</div><div class="art-text"><strong>Every child on earth has the right to free education</strong> — including every disabled child, in every country, no matter how poor.</div></div>
+        <div class="article"><div class="art-num">ARTICLE III — THE RIGHT TO BE SAFE</div><div class="art-text"><strong>No child shall be harmed by war, abuse, or poverty.</strong></div></div>
+        <div class="article"><div class="art-num">ARTICLE IV — THE RIGHT TO PLAY</div><div class="art-text"><strong>Every child has the right to play, rest, and childhood.</strong> It cannot be taken away.</div></div>
+        <div class="article"><div class="art-num">ARTICLE V — THE RIGHT TO THE INTERNET</div><div class="art-text"><strong>Access to knowledge is a human right.</strong> Every child must have free internet access.</div></div>
+        <div class="article"><div class="art-num">ARTICLE VI — THE RIGHT TO BELONG</div><div class="art-text"><strong>Every child is a citizen of KidRising Nation by birthright</strong> — including disabled, refugee, and stateless children.</div></div>
+        <div class="article"><div class="art-num">ARTICLE VII — NO ADULT RULE</div><div class="art-text"><strong>No adult may hold executive power in KidRising Nation.</strong> Adults may advise. Children decide.</div></div>
+        <div class="sign-area">
+          <div style="font-size:0.48rem;letter-spacing:4px;color:var(--gold);margin-bottom:12px;">✍️ ADD YOUR OWN LAW</div>
+          <input class="sign-inp" id="law-inp" placeholder="I believe every child has the right to..." maxlength="120">
+          <button class="sign-btn" onclick="addLaw()">⚡ ADD MY LAW</button>
+          <div class="sig-list" id="sig-list"></div>
+        </div>
+      </div>
+    </div>
+    <div id="tab-un" style="display:none;">
+      <div class="section-hd">🏛️ THE ROAD TO THE UNITED NATIONS</div>
+      <div class="un-card">
+        <div class="un-hd">THIS IS REAL</div>
+        <div class="un-title">How KidRising Nation gets recognized by the world</div>
+        <div class="un-body">The Sovereign Order of Malta has no land, no army, and 13,500 members — yet it is recognized by 110 countries and has permanent observer status at the UN. KidRising Nation will do the same, but with 2 billion kids.</div>
+        <div class="step-row"><div class="step-num">1</div><div class="step-text"><strong>Register as a UN NGO.</strong> Cost: $0. Takes 6 months.</div></div>
+        <div class="step-row"><div class="step-num">2</div><div class="step-text"><strong>Build 500,000 citizens.</strong> Numbers make governments listen.</div></div>
+        <div class="step-row"><div class="step-num">3</div><div class="step-text"><strong>Contact UNICEF</strong> to formally sponsor KidRising's UN application.</div></div>
+        <div class="step-row"><div class="step-num">4</div><div class="step-text"><strong>Apply for UN observer status</strong> under Article 2 of the UN Charter.</div></div>
+        <div class="step-row"><div class="step-num">5</div><div class="step-text"><strong>Send a Kid Delegate to New York</strong> to speak at the UN General Assembly.</div></div>
+        <button class="un-btn" onclick="copyUNLetter()">📋 COPY OUR LETTER TO THE UN</button>
+      </div>
+      <div class="section-hd">✉️ LETTER TO THE UNITED NATIONS</div>
+      <div class="un-card"><div class="un-body" id="un-letter" style="white-space:pre-line;font-family:monospace;font-size:0.52rem;">Loading...</div></div>
+    </div>
+    <div id="tab-anthem" style="display:none;">
+      <div class="section-hd">🎵 THE NATIONAL ANTHEM</div>
+      <div class="anthem-card">
+        <div class="ant-title">🌍 WE ARE THE NATION 🌍</div>
+        <div class="ant-lyrics">
+<strong>We were born without a vote,</strong>
+Born without a say,
+Two billion voices in the world
+That adults pushed away.
 
-function joinCountry(){
-  const name=document.getElementById('j-name').value.trim();
-  const age=document.getElementById('j-age').value.trim();
-  const country=document.getElementById('j-country').value.trim();
-  if(!name||!age||!country){alert('Please fill in your username, age, and country!');return;}
-  const ageNum = parseInt(age);
-  if(isNaN(ageNum)||ageNum<1||ageNum>18){alert('❌ Sorry! AllOneKids is only for kids ages 1 to 18. Adults cannot join.');return;}
-  if(citizens.some(c=>c.name.toLowerCase()===name.toLowerCase())){alert('That username is already taken! Pick a different one.');return;}
-  citizens.push({name,age,country});
-  localStorage.setItem('kc_citizens',JSON.stringify(citizens));
-  document.getElementById('cit-count').textContent=citizens.length;
-  document.getElementById('join-confirm-text').textContent=`WELCOME TO ALLONEKIDS, ${name.toUpperCase()}!\nYOU ARE CITIZEN #${citizens.length}`;
-  document.getElementById('join-confirm').style.display='block';
-  document.getElementById('j-name').value='';
-  document.getElementById('j-age').value='';
-  document.getElementById('j-country').value='';
-  document.getElementById('join-confirm').scrollIntoView({behavior:'smooth'});
-  for(let i=0;i<8;i++) spawnStar();
-  checkBadges();
-}
+<strong>But we are rising, we are rising,</strong>
+We don't need a throne —
+We are the country of the future,
+And this world is our home.
 
-// STAR PARTICLES
-function spawnStar(){
-  const s=document.createElement('div');
-  s.className='star-p';
-  s.textContent=['⭐','🌟','✨','🏴'][Math.floor(Math.random()*4)];
-  s.style.cssText=`left:${Math.random()*100}vw;bottom:0;font-size:${Math.random()*1.2+0.8}rem;animation-duration:${Math.random()*4+4}s;`;
-  document.body.appendChild(s);
-  setTimeout(()=>s.remove(),(Math.random()*4+4)*1000);
-}
-setInterval(spawnStar,1500);
+<strong>No borders on our nation,</strong>
+No army, flag, or gold —
+Just every child on planet earth
+Too young to be controlled.
 
-document.getElementById('cit-count').textContent=citizens.length;
-renderIdeas();
-renderLeaders();
+<strong>We are rising, we are rising,</strong>
+Hear us, every land —
+The kids of earth have formed a country
+And we're taking our stand.
 
-// BADGES
-const ALL_BADGES = [
-  {id:'citizen',emoji:'🏴',name:'CITIZEN',desc:'Joined AllOneKids',req:()=>citizens.length>0||localStorage.getItem('kc_mybadges')},
-  {id:'first_idea',emoji:'💡',name:'IDEA MAKER',desc:'Posted your first idea',req:()=>ideas.some(i=>i.id>100)},
-  {id:'voter',emoji:'🗳️',name:'VOTER',desc:'Voted on 3 ideas',req:()=>votedIds.length>=3},
-  {id:'top',emoji:'🏆',name:'TOP CITIZEN',desc:'Your idea got 5+ votes',req:()=>ideas.some(i=>i.id>100&&i.votes>=5)},
-  {id:'chatter',emoji:'💬',name:'CHATTER',desc:'Sent a message in chat',req:()=>JSON.parse(localStorage.getItem('kc_chats')||'[]').length>0},
-  {id:'reporter',emoji:'📰',name:'REPORTER',desc:'Wrote a news story',req:()=>JSON.parse(localStorage.getItem('kc_news')||'[]').length>0},
-];
-function renderBadges(){
-  document.getElementById('badges-grid').innerHTML=ALL_BADGES.map(b=>{
-    const earned=b.req();
-    return `<div class="badge-card ${earned?'earned':'locked'}">
-      <div class="badge-emoji">${b.emoji}</div>
-      <div class="badge-name">${b.name}</div>
-      <div class="badge-desc">${b.desc}</div>
-      ${earned?'<div style="font-size:0.45rem;letter-spacing:2px;color:var(--gold);margin-top:6px;">✓ EARNED</div>':'<div style="font-size:0.45rem;letter-spacing:2px;color:#333;margin-top:6px;">🔒 LOCKED</div>'}
-    </div>`;
-  }).join('');
+<strong>🌍 WE ARE KIDRISING. WE ARE A NATION. 🌍</strong>
+        </div>
+        <button class="ant-btn" onclick="singAnthem()">🎵 READ ALOUD</button>
+      </div>
+    </div>
+    <div id="tab-coin" style="display:none;">
+      <div class="section-hd">🪙 OFFICIAL CURRENCY</div>
+      <div class="coin-card">
+        <div class="coin-hd">KIDRISING NATION CURRENCY</div>
+        <div class="coin-display">🪙</div>
+        <div class="coin-name">KINDCOINS</div>
+        <div class="coin-body">You cannot buy KindCoins with money. You can only earn them through kindness, action, and contribution. The richest person in KidRising Nation is the one who helped the most people.</div>
+        <div class="coin-earn">
+          <div style="font-size:0.44rem;letter-spacing:4px;color:var(--gold);margin-bottom:8px;">HOW TO EARN</div>
+          <div class="earn-row"><div class="earn-act">Add a law to the Constitution</div><div class="earn-amt">+25 🪙</div></div>
+          <div class="earn-row"><div class="earn-act">Invite a kid to join</div><div class="earn-amt">+50 🪙</div></div>
+          <div class="earn-row"><div class="earn-act">Help a disabled kid access KidRising</div><div class="earn-amt">+100 🪙</div></div>
+          <div class="earn-row"><div class="earn-act">Present KidRising at your school</div><div class="earn-amt">+200 🪙</div></div>
+          <div class="earn-row"><div class="earn-act">Get KidRising on the news</div><div class="earn-amt">+1000 🪙</div></div>
+        </div>
+        <div class="coin-bal" id="coin-bal">0</div>
+        <div class="coin-lbl">YOUR KINDCOIN BALANCE</div>
+      </div>
+    </div>
+  </div>
+  <div id="bnav">
+    <div class="bn active" onclick="showTab('home',null,this)"><div class="bn-i">🌍</div><div class="bn-l">NATION</div></div>
+    <div class="bn" onclick="showTab('passport',null,this)"><div class="bn-i">📘</div><div class="bn-l">PASSPORT</div></div>
+    <div class="bn" onclick="showTab('const',null,this)"><div class="bn-i">📜</div><div class="bn-l">LAWS</div></div>
+    <div class="bn" onclick="showTab('un',null,this)"><div class="bn-i">🏛️</div><div class="bn-l">UN</div></div>
+    <div class="bn" onclick="showTab('anthem',null,this)"><div class="bn-i">🎵</div><div class="bn-l">ANTHEM</div></div>
+    <div class="bn" onclick="showTab('coin',null,this)"><div class="bn-i">🪙</div><div class="bn-l">COIN</div></div>
+  </div>
+</div>
+<script>
+const sc=document.getElementById('stars'),sx=sc.getContext('2d');let st=0;
+function drawStars(){sc.width=innerWidth;sc.height=innerHeight;sx.fillStyle='#03020a';sx.fillRect(0,0,sc.width,sc.height);for(let i=0;i<150;i++){const x=(i*137.5)%sc.width,y=(i*89.3)%sc.height;sx.globalAlpha=(Math.sin(st*0.02+i)*0.5+0.5)*0.5;sx.fillStyle=i%4===0?'#ffcc00':i%4===1?'#ff2244':i%4===2?'#bb33ff':'#fff';sx.beginPath();sx.arc(x,y,0.8,0,Math.PI*2);sx.fill();}sx.globalAlpha=1;st++;requestAnimationFrame(drawStars);}
+drawStars();
+let myName='',myCountry='',myCitNum=0,myCoins=0;
+let laws=JSON.parse(localStorage.getItem('krn_laws')||'[]');
+function apply(){
+  const n=document.getElementById('i-name').value.trim();
+  const c=document.getElementById('i-country').value;
+  if(!n||!c){alert('Please enter your name and country!');return;}
+  myName=n.toUpperCase().slice(0,14);myCountry=c;
+  myCitNum=Math.floor(Math.random()*50000)+100000;
+  localStorage.setItem('krn_user',JSON.stringify({name:myName,country:myCountry,citNum:myCitNum,coins:0}));
+  document.getElementById('intro').style.display='none';
+  document.getElementById('cer-name').textContent=myName;
+  document.getElementById('cer-num').textContent='CITIZEN #'+myCitNum+' · FOUNDING MEMBER';
+  document.getElementById('ceremony').style.display='flex';
 }
-function showBadgeToast(badge){
-  const t=document.getElementById('badge-toast');
-  t.textContent=`${badge.emoji} NEW BADGE: ${badge.name}!`;
-  t.style.display='block';
-  setTimeout(()=>t.style.display='none',3000);
+function enterNation(){
+  document.getElementById('ceremony').style.display='none';
+  document.getElementById('main').style.display='flex';
+  initMain();
 }
-function checkBadges(){
-  const prev=JSON.parse(localStorage.getItem('kc_earned_badges')||'[]');
-  ALL_BADGES.forEach(b=>{
-    if(b.req()&&!prev.includes(b.id)){
-      prev.push(b.id);
-      localStorage.setItem('kc_earned_badges',JSON.stringify(prev));
-      setTimeout(()=>showBadgeToast(b),500);
-    }
-  });
-  renderBadges();
+function initMain(){
+  document.getElementById('nav-cit').textContent='CITIZEN #'+myCitNum;
+  document.getElementById('pp-name').textContent=myName;
+  document.getElementById('pp-num').textContent='#'+myCitNum;
+  document.getElementById('pp-country').textContent=myCountry;
+  document.getElementById('pp-date').textContent=new Date().toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric'}).toUpperCase();
+  document.getElementById('pp-barcode').textContent='KRN-'+myCitNum+'-'+myName.slice(0,2);
+  document.getElementById('coin-bal').textContent=myCoins;
+  const base=Math.floor(Math.random()*50000)+180000;
+  let c=base,co=Math.floor(Math.random()*20)+80;
+  document.getElementById('st-cit').textContent=c.toLocaleString();
+  document.getElementById('st-cntry').textContent=co;
+  setInterval(()=>{c+=Math.floor(Math.random()*3)+1;document.getElementById('st-cit').textContent=c.toLocaleString();},4000);
+  renderLaws();renderUNLetter();
 }
+function renderLaws(){
+  const sl=document.getElementById('sig-list');if(!sl)return;
+  sl.innerHTML=laws.map(l=>`<div class="sig">⚡ ${l}</div>`).join('');
+  document.getElementById('st-laws').textContent=7+laws.length;
+}
+function addLaw(){
+  const inp=document.getElementById('law-inp');
+  const v=inp.value.trim();if(!v)return;
+  laws.push(v.slice(0,80));
+  localStorage.setItem('krn_laws',JSON.stringify(laws));
+  myCoins+=25;document.getElementById('coin-bal').textContent=myCoins;
+  inp.value='';renderLaws();
+  alert('⚡ Your law has been added to the KidRising Constitution!\n+25 KindCoins earned!');
+}
+function renderUNLetter(){
+  const el=document.getElementById('un-letter');if(!el)return;
+  el.textContent=`To the Secretary-General of the United Nations,
+${new Date().toDateString()}
 
-// CHAT
-let chatMsgs = JSON.parse(localStorage.getItem('kc_chats')||'[]');
-const DEFAULT_CHATS = [
-  {author:'Oliver',text:'Welcome to AllOneKids! Post your ideas and change the world! 🏴',time:'just now'},
-];
-function renderChat(){
-  const all=[...DEFAULT_CHATS,...chatMsgs];
-  const el=document.getElementById('chat-messages');
-  el.innerHTML=all.map(m=>`
-    <div class="chat-msg">
-      <div class="chat-author">${m.author.toUpperCase()} · ${m.time}</div>
-      <div class="chat-text">${m.text}</div>
-    </div>`).join('');
-  el.scrollTop=el.scrollHeight;
-}
-function sendChat(){
-  const input=document.getElementById('chat-input');
-  const text=input.value.trim();
-  if(!text) return;
-  const username=prompt('Your username:');
-  if(!username) return;
-  const msg={author:username,text,time:'just now'};
-  chatMsgs.push(msg);
-  localStorage.setItem('kc_chats',JSON.stringify(chatMsgs));
-  input.value='';
-  renderChat();
-  checkBadges();
-}
-document.getElementById('chat-input').addEventListener('keydown',e=>{if(e.key==='Enter')sendChat();});
+Dear Secretary-General,
 
-// NEWS
-let newsList = JSON.parse(localStorage.getItem('kc_news')||'[]');
-const DEFAULT_NEWS = [
-  {id:1,title:'ALLONEKIDS LAUNCHES TODAY!',body:'A 10-year-old built a country run by kids. Join now and post your first idea to change the world.',author:'Oliver',country:'USA',date:'Today'},
-];
-function renderNews(){
-  const all=[...DEFAULT_NEWS,...newsList];
-  document.getElementById('news-grid').innerHTML=all.map(n=>`
-    <div class="news-card">
-      <div class="news-tag">📰 ALLONEKIDS NEWS</div>
-      <div class="news-title">${n.title}</div>
-      <div class="news-preview">${n.body.slice(0,120)}${n.body.length>120?'...':''}</div>
-      <div class="news-author">BY ${n.author.toUpperCase()} · ${n.country.toUpperCase()} · ${n.date}</div>
-    </div>`).join('');
-}
-function openNewsModal(){document.getElementById('news-modal').classList.add('open');}
-function closeNewsModal(){document.getElementById('news-modal').classList.remove('open');}
-document.getElementById('news-modal').addEventListener('click',e=>{if(e.target===document.getElementById('news-modal'))closeNewsModal();});
-function postNews(){
-  const title=document.getElementById('n-title').value.trim();
-  const body=document.getElementById('n-body').value.trim();
-  const author=document.getElementById('n-author').value.trim();
-  const country=document.getElementById('n-country').value.trim();
-  if(!title||!body||!author){alert('Please fill in all fields!');return;}
-  newsList.unshift({id:Date.now(),title,body,author,country:country||'World',date:'Just now'});
-  localStorage.setItem('kc_news',JSON.stringify(newsList));
-  renderNews();
-  closeNewsModal();
-  document.getElementById('n-title').value='';
-  document.getElementById('n-body').value='';
-  document.getElementById('n-author').value='';
-  document.getElementById('n-country').value='';
-  checkBadges();
-}
+My name is ${myName}. I am a child and a citizen of KidRising Nation — the first country in history built by children, for children.
 
-// ADMIN
-const ADMIN_PASS = '67rtuy';
-let isAdmin = false;
+There are 2 billion children on earth. We have no vote. No seat at the United Nations. No country to represent us.
 
-function openAdmin(){
-  const pass = prompt('Enter admin password:');
-  if(pass === ADMIN_PASS){
-    isAdmin = true;
-    renderAdminPanel();
-    document.getElementById('admin-panel').style.display='block';
-    document.getElementById('admin-panel').scrollIntoView({behavior:'smooth'});
-  } else {
-    alert('Wrong password!');
-  }
-}
+KidRising Nation changes that.
 
-function renderAdminPanel(){
-  document.getElementById('admin-members').innerHTML = citizens.length
-    ? citizens.map((c,i)=>`<div style="padding:8px 12px;background:rgba(255,255,255,0.03);border-radius:8px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;">
-        <span style="font-size:0.6rem;letter-spacing:2px;">#${i+1} ${c.name.toUpperCase()} · ${c.age} · ${c.country}</span>
-        <button onclick="adminRemoveMember('${c.name}')" style="background:rgba(255,50,50,0.2);border:1px solid #ff4444;color:#ff4444;font-size:0.45rem;letter-spacing:2px;padding:4px 10px;border-radius:20px;cursor:pointer;">REMOVE</button>
-      </div>`).join('')
-    : '<div style="font-size:0.55rem;color:#444;letter-spacing:3px;">NO MEMBERS YET</div>';
+We are a non-territorial nation, like the Sovereign Order of Malta, built on the principle that children are full human beings deserving representation in global governance.
 
-  document.getElementById('admin-ideas').innerHTML = ideas.map(idea=>`
-    <div style="padding:8px 12px;background:rgba(255,255,255,0.03);border-radius:8px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;gap:8px;">
-      <span style="font-size:0.6rem;letter-spacing:1px;flex:1;">${idea.title} <span style="color:#555577;">· ${idea.votes} votes</span></span>
-      <button onclick="adminPinIdea(${idea.id})" style="background:rgba(255,204,0,0.2);border:1px solid var(--gold);color:var(--gold);font-size:0.45rem;letter-spacing:2px;padding:4px 10px;border-radius:20px;cursor:pointer;">📌 PIN</button>
-      <button onclick="adminDeleteIdea(${idea.id})" style="background:rgba(255,50,50,0.2);border:1px solid #ff4444;color:#ff4444;font-size:0.45rem;letter-spacing:2px;padding:4px 10px;border-radius:20px;cursor:pointer;">DELETE</button>
-    </div>`).join('');
-}
+We currently have ${document.getElementById('st-cit')?.textContent||'180,000+'} citizens from ${document.getElementById('st-cntry')?.textContent||'80+'} countries. We have a Constitution, a Parliament, a currency, and a national anthem.
 
-function adminRemoveMember(name){
-  if(!confirm('Remove '+name+'?')) return;
-  citizens = citizens.filter(c=>c.name!==name);
-  localStorage.setItem('kc_citizens',JSON.stringify(citizens));
-  document.getElementById('cit-count').textContent=citizens.length;
-  renderAdminPanel();
-}
-function adminDeleteIdea(id){
-  if(!confirm('Delete this idea?')) return;
-  ideas = ideas.filter(i=>i.id!==id);
-  localStorage.setItem('kc_ideas',JSON.stringify(ideas.filter(i=>i.id>100)));
-  renderIdeas();
-  renderLeaders();
-  renderAdminPanel();
-}
-function adminPinIdea(id){
-  const idea = ideas.find(i=>i.id===id);
-  if(idea){ idea.votes+=100; }
-  localStorage.setItem('kc_ideas',JSON.stringify(ideas.filter(i=>i.id>100)));
-  renderIdeas();
-  renderLeaders();
-  renderAdminPanel();
-  alert('Idea pinned to top!');
-}
-function adminAnnounce(){
-  const msg = document.getElementById('admin-announce-input').value.trim();
-  if(!msg) return;
-  chatMsgs.unshift({author:'👑 ADMIN',text:msg,time:'just now'});
-  localStorage.setItem('kc_chats',JSON.stringify(chatMsgs));
-  renderChat();
-  document.getElementById('admin-announce-input').value='';
-  alert('Announcement sent!');
-}
+We are writing to request information about applying for Non-Member Observer State status at the UN General Assembly.
 
-renderBadges();
-renderChat();
-renderNews();
+We will not stop until every child on earth has a voice.
+
+Respectfully,
+${myName}
+Citizen #${myCitNum}
+KidRising Nation`;
+}
+function copyUNLetter(){
+  const txt=document.getElementById('un-letter').textContent;
+  navigator.clipboard.writeText(txt).then(()=>alert('📋 Copied!\n\nEmail to: sg@un.org\nOr ask a parent to help you send it.'));
+}
+function printPassport(){
+  const w=window.open('','_blank');
+  w.document.write(`<!DOCTYPE html><html><head><title>KidRising Nation Passport</title><style>*{margin:0;padding:0;box-sizing:border-box;}body{background:#03020a;color:#fff;font-family:'Segoe UI',Arial,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px;}.pp{background:linear-gradient(145deg,#0a0820,#130a2a);border:3px solid #ffcc00;border-radius:24px;padding:36px;max-width:380px;width:100%;}.top{display:flex;align-items:center;gap:12px;margin-bottom:24px;}.flag{font-size:2.5rem;}.nation{font-size:0.38rem;letter-spacing:8px;color:#ffcc00;}.doc{font-size:0.9rem;font-weight:900;letter-spacing:5px;}.photo{width:70px;height:70px;border-radius:50%;background:rgba(255,204,0,0.1);border:2px solid #ffcc00;display:flex;align-items:center;justify-content:center;font-size:2.2rem;}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;}.lbl{font-size:0.32rem;letter-spacing:4px;color:#333355;}.val{font-size:0.7rem;font-weight:700;letter-spacing:2px;}.bar{font-size:0.32rem;letter-spacing:1px;color:#0a0820;background:#ffcc00;padding:8px 16px;border-radius:6px;font-family:monospace;text-align:center;margin-top:8px;}.seal{text-align:center;font-size:2.5rem;margin:16px 0 8px;}.footer{text-align:center;font-size:0.3rem;letter-spacing:4px;color:#1a1a33;}@media print{body{background:#fff;}}</style></head><body><div class="pp"><div class="top"><div class="flag">🌍</div><div style="flex:1"><div class="nation">KIDRISING NATION</div><div class="doc">PASSPORT</div></div><div class="photo">⚡</div></div><div class="grid"><div><div class="lbl">NAME</div><div class="val">${myName}</div></div><div><div class="lbl">CITIZEN #</div><div class="val">#${myCitNum}</div></div><div><div class="lbl">COUNTRY OF ORIGIN</div><div class="val">${myCountry}</div></div><div><div class="lbl">DATE OF ISSUE</div><div class="val">${new Date().toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric'}).toUpperCase()}</div></div><div><div class="lbl">RANK</div><div class="val">FOUNDING CITIZEN</div></div><div><div class="lbl">EXPIRES</div><div class="val">NEVER</div></div></div><div class="bar">KRN-${myCitNum}-${myName.slice(0,2)}</div><div class="seal">🌍⚡🪙</div><div class="footer">KIDRISING NATION · FIRST COUNTRY BUILT BY CHILDREN · FREE FOREVER</div></div></body></html>`);
+  setTimeout(()=>w.print(),500);
+}
+function singAnthem(){
+  if(!window.speechSynthesis)return;
+  const u=new SpeechSynthesisUtterance(document.querySelector('.ant-lyrics').textContent);
+  u.rate=0.85;u.pitch=1.1;speechSynthesis.speak(u);
+}
+function showTab(tab,tabEl,bnEl){
+  ['home','passport','const','un','anthem','coin'].forEach(t=>document.getElementById('tab-'+t).style.display=t===tab?'block':'none');
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.bn').forEach(t=>t.classList.remove('active'));
+  if(tabEl)tabEl.classList.add('active');
+  if(bnEl)bnEl.classList.add('active');
+  if(tab==='un')renderUNLetter();
+}
+const saved=JSON.parse(localStorage.getItem('krn_user')||'null');
+if(saved){myName=saved.name;myCountry=saved.country;myCitNum=saved.citNum;myCoins=saved.coins||0;document.getElementById('intro').style.display='none';document.getElementById('main').style.display='flex';initMain();}
 </script>
 </body>
 </html>
